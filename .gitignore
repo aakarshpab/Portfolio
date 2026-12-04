@@ -1,0 +1,8 @@
+# Virtual environment
+.venv/
+
+
+
+
+# Django database
+db.sqlite3

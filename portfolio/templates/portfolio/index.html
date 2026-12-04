@@ -1,0 +1,407 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-motion="full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>&lt;aakarshpab&gt; — Backend, API &amp; Data Science/AI Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="bg-grid-lines" aria-hidden="true"></div>
+    <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#about" class="brand-mark" aria-label="Aakarsh Pab home">
+          <span class="char">&lt;</span><span class="char">a</span><span class="char">a</span><span class="char">k</span><span class="char">a</span><span class="char">r</span><span class="char">s</span><span class="char">h</span><span class="char">p</span><span class="char">a</span><span class="char">b</span><span class="char"><span class="char"></span>&gt;</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-controls">
+          <button type="button" id="sound-toggle" class="code-toggle" aria-pressed="false">
+            sound(<span class="fn-arg" id="sound-arg">off</span>);
+          </button>
+          <button type="button" id="motion-toggle" class="code-toggle is-active" aria-pressed="true">
+            motion(<span class="fn-arg" id="motion-arg">on</span>);
+          </button>
+          <a href="#contact" class="bracket-cta nav-cta">[ Get in Touch ]</a>
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">MENU</button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+          <a href="#about" class="mobile-nav-item"><span>About</span><span class="mono accent">00</span></a>
+          <a href="#experience" class="mobile-nav-item"><span>Experience</span><span class="mono accent">01</span></a>
+          <a href="#projects" class="mobile-nav-item"><span>Projects</span><span class="mono accent">02</span></a>
+          <a href="#skills" class="mobile-nav-item"><span>Skills</span><span class="mono accent">03</span></a>
+          <a href="#contact" class="mobile-nav-item"><span>Contact</span><span class="mono accent">04</span></a>
+          <a href="#contact" class="bracket-cta mobile-cta">[ Get in Touch ]</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="about" class="hero-section">
+        <div class="container">
+          <div class="sound-hint-bar">
+            <span class="live-pill">
+              <span class="live-dot"></span>
+              <span>// click sound(off); in header for audio</span>
+            </span>
+            <span class="hide-sm">NOIDA, IN · <span id="ist-clock">--:--:-- IST</span></span>
+            <span>CS &amp; DATA SCIENCE GRADUATE</span>
+          </div>
+
+          <h1 class="hero-split-wordmark" aria-label="{{ profile.name }}">
+            <span class="word-block" aria-hidden="true">
+              <span class="split-char">A</span><span class="split-char">A</span><span class="split-char">K</span><span class="split-char">A</span><span class="split-char">R</span><span class="split-char">S</span><span class="split-char">H</span>
+            </span>
+            <span class="word-block word-accent" aria-hidden="true">
+              <span class="split-char">P</span><span class="split-char">A</span><span class="split-char">B</span>
+            </span>
+          </h1>
+
+          <div class="hero-lower-grid">
+            <div>
+              <p class="hero-statement">
+                Backend &amp; Data Science/AI engineering built with <span class="serif-italic accent">precision, clean architecture, and real-world speed.</span>
+              </p>
+              <p class="hero-summary">{{ profile.summary }}</p>
+              <div class="hero-actions">
+                <a href="#projects" class="bracket-cta">[ View Projects ↓ ]</a>
+                <a href="{{ profile.github_url }}" target="_blank" rel="noreferrer" class="btn-ghost">GitHub: {{ profile.name }} ↗</a>
+                <a href="{{ profile.linkedin_url }}" target="_blank" rel="noreferrer" class="btn-ghost">LinkedIn: {{ profile.name }} ↗</a>
+              </div>
+            </div>
+
+            <aside class="code-terminal-card" aria-label="Interactive Developer Profile">
+              <div class="terminal-tabs">
+                <div class="tab-group" role="tablist" aria-label="Profile views">
+                  <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="py">profile.py</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="json">stack.json</button>
+                </div>
+                <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              </div>
+
+              <pre class="terminal-code" id="terminal-code-display"><span class="tok-kw">class</span> <span class="tok-fn">AakarshPab</span>:
+  base = <span class="tok-str">"{{ profile.location }}"</span>
+  email = <span class="tok-str">"{{ profile.email }}"</span>
+  phone = <span class="tok-str">"{{ profile.phone }}"</span>
+  focus = [<span class="tok-str">"REST APIs"</span>, <span class="tok-str">"IoT"</span>, <span class="tok-str">"Data/ML"</span>]
+  <span class="tok-cmt"># Powered by Django + Templates</span><span class="cursor-blink"></span></pre>
+
+              <div class="terminal-footer">
+                <span>DJANGO · UTF-8</span>
+                <span class="accent">STATUS: AVAILABLE</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker-band" aria-hidden="true">
+        <div class="ticker-row">
+          <span class="ticker-item"><span class="sym">{ }</span><strong>PYTHON</strong></span>
+          <span class="ticker-item"><span class="sym">[ ]</span><strong>DJANGO REST FRAMEWORK</strong></span>
+          <span class="ticker-item"><span class="sym">&lt;/&gt;</span><strong>FASTAPI</strong></span>
+          <span class="ticker-item"><span class="sym">=&gt;</span><strong>NODE.JS</strong></span>
+          <span class="ticker-item"><span class="sym">$</span><strong>POSTGRESQL</strong></span>
+          <span class="ticker-item"><span class="sym">::</span><strong>MQTT IOT</strong></span>
+          <span class="ticker-item"><span class="sym">//</span><strong>SCIKIT-LEARN</strong></span>
+          <span class="ticker-item"><span class="sym">{ }</span><strong>SWAGGER / OPENAPI</strong></span>
+          <span class="ticker-item"><span class="sym">{ }</span><strong>PYTHON</strong></span>
+          <span class="ticker-item"><span class="sym">[ ]</span><strong>DJANGO REST FRAMEWORK</strong></span>
+          <span class="ticker-item"><span class="sym">&lt;/&gt;</span><strong>FASTAPI</strong></span>
+          <span class="ticker-item"><span class="sym">=&gt;</span><strong>NODE.JS</strong></span>
+          <span class="ticker-item"><span class="sym">$</span><strong>POSTGRESQL</strong></span>
+          <span class="ticker-item"><span class="sym">::</span><strong>MQTT IOT</strong></span>
+          <span class="ticker-item"><span class="sym">//</span><strong>SCIKIT-LEARN</strong></span>
+          <span class="ticker-item"><span class="sym">{ }</span><strong>SWAGGER / OPENAPI</strong></span>
+        </div>
+        <div class="ticker-row reverse">
+          <span class="ticker-item">api(); :: backend[] :: &lt;?python?&gt; :: row_locking{} :: mqtt.pub() ::</span>
+          <span class="ticker-item">orm.select() :: jwt_auth(); :: &lt;/openapi&gt; :: kmeans_fit() ::</span>
+          <span class="ticker-item">api(); :: backend[] :: &lt;?python?&gt; :: row_locking{} :: mqtt.pub() ::</span>
+          <span class="ticker-item">orm.select() :: jwt_auth(); :: &lt;/openapi&gt; :: kmeans_fit() ::</span>
+        </div>
+      </div>
+
+      <section class="manifesto-wall reveal" aria-label="Engineering craft principles">
+        <div class="container">
+          <div class="manifesto-grid" id="manifesto-grid">
+            <button type="button" class="manifesto-word is-lit" data-note="Every API contract, status code, and database constraint designed intentionally.">PRECISION</button>
+            <button type="button" class="manifesto-word" data-note="Modular Django &amp; FastAPI services structured for clean long-term evolution.">ARCHITECTURE</button>
+            <button type="button" class="manifesto-word" data-note="Row-level inventory locking to keep transactional bookings race-condition safe.">CONCURRENCY</button>
+            <button type="button" class="manifesto-word" data-note="Sub-50ms geospatial inference pipelines &amp; lean SQL queries.">LATENCY</button>
+            <button type="button" class="manifesto-word" data-note="High-throughput MQTT ingestion, rate throttling &amp; pagination built for growth.">SCALABILITY</button>
+            <button type="button" class="manifesto-word" data-note="Readable OOP, standardized error responses, and thoughtful Git code reviews.">CLEAN CODE</button>
+            <button type="button" class="manifesto-word" data-note="Automated threshold alerts &amp; CSV telemetry backed by relational integrity.">RELIABILITY</button>
+            <span class="mono accent">[X]</span>
+          </div>
+          <div class="manifesto-note" id="manifesto-note" aria-live="polite">
+            <span class="accent">// PRINCIPLE_NOTE:</span> Every API contract, status code, and database constraint designed intentionally.
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section-block reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker"><span class="accent">01</span> // EXPERIENCE</div>
+              <h2 class="section-title">Production engineering across <span class="serif-italic">APIs &amp; real-time IoT pipelines.</span></h2>
+            </div>
+          </div>
+
+          <div class="exp-list">
+            {% for exp in experiences %}
+            <article class="exp-row">
+              <div class="exp-meta">
+                <span class="exp-num">{{ exp.index }}</span>
+                <span class="exp-period">{{ exp.period }}</span>
+                <span class="exp-status {% if exp.status == 'ACTIVE' %}is-live{% endif %}">[{{ exp.status }}]</span>
+              </div>
+              <div>
+                <h3 class="exp-role">{{ exp.role }}</h3>
+                <p class="exp-company">{{ exp.company }}</p>
+                <ul class="editorial-bullets">
+                  {% for item in exp.highlights %}
+                  <li>{{ item }}</li>
+                  {% endfor %}
+                </ul>
+                <div class="tag-row">
+                  {% for tech in exp.stack %}
+                  <span class="tech-tag">{{ tech }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section-block reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker"><span class="accent">02</span> // PROJECTS</div>
+              <h2 class="section-title">Selected systems built with <span class="serif-italic">transactional rigor &amp; ML insight.</span></h2>
+            </div>
+            <div class="counter-badge" id="project-counter" aria-live="polite">01/03</div>
+          </div>
+
+          <div class="projects-grid">
+            {% for project in projects %}
+            <article class="project-card" data-index="{{ project.counter }}">
+              <div>
+                <div class="project-top">
+                  <span class="project-code">{ {{ project.code }} }</span>
+                  <a href="{{ project.repoUrl }}" target="_blank" rel="noreferrer" class="project-repo">{{ project.repoShort }} ↗</a>
+                </div>
+                <h3 class="project-title">{{ project.title }}</h3>
+                <p class="project-sub">{{ project.subtitle }}</p>
+                <p class="project-desc">{{ project.summary }}</p>
+              </div>
+              <div>
+                <div class="project-metrics">
+                  {% for m in project.metrics %}
+                  <div class="metric-row"><span>{{ m.label }}</span><span>{{ m.value }}</span></div>
+                  {% endfor %}
+                </div>
+                <div class="tag-row">
+                  {% for tech in project.stack %}
+                  <span class="tech-tag">{{ tech }}</span>
+                  {% endfor %}
+                </div>
+                <button type="button" class="inspect-btn" data-project="{{ forloop.counter0 }}">[ Inspect Architecture ] →</button>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+
+          <div class="syntax-stream" aria-hidden="true">
+            etb_api[]; (etb_api).lock() &nbsp;·&nbsp; &lt;/epms&gt; orm.models() &nbsp;·&nbsp; {citymatch} = predict(`${72_wards}`) &nbsp;·&nbsp; mqtt_ingest(); &nbsp;·&nbsp; swagger/openapi
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section-block reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker"><span class="accent">03</span> // SKILLS &amp; STACK</div>
+              <h2 class="section-title">Engineering toolkit across <span class="serif-italic">APIs, data &amp; ML.</span></h2>
+            </div>
+          </div>
+          <div class="skills-grid">
+            {% for group in skill_groups %}
+            <div class="skill-card">
+              <div class="skill-head"><span class="mono accent">{{ group.index }}</span><h3>{{ group.category }}</h3></div>
+              <ul class="skill-list">
+                {% for item in group.items %}
+                <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section id="background" class="section-block reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker"><span class="accent">04</span> // BACKGROUND</div>
+              <h2 class="section-title">Education, certifications &amp; <span class="serif-italic">community impact.</span></h2>
+            </div>
+          </div>
+          <div class="bg-grid">
+            <div>
+              <h3 class="col-label">// EDUCATION</h3>
+              <div class="stack-cards">
+                {% for edu in education %}
+                <div class="info-card">
+                  <div class="info-top"><span class="accent">{{ edu.period }}</span><span>{{ edu.detail }}</span></div>
+                  <h4>{{ edu.degree }}</h4>
+                  <p>{{ edu.institution }}</p>
+                </div>
+                {% endfor %}
+              </div>
+              <h3 class="col-label spaced">// CERTIFICATIONS</h3>
+              <div class="stack-cards">
+                {% for cert in certifications %}
+                <div class="info-card"><h4>{{ cert.title }}</h4><p>{{ cert.issuer }}</p></div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="col-label">// ACHIEVEMENTS</h3>
+              <div class="stack-cards">
+                {% for item in achievements %}
+                <div class="info-card">
+                  <div class="info-top"><span class="accent">{{ item.period }}</span><span>{{ item.org }}</span></div>
+                  <h4>{{ item.role }}</h4>
+                  <p>{{ item.description }}</p>
+                </div>
+                {% endfor %}
+              </div>
+              <h3 class="col-label spaced">// LANGUAGES &amp; INTERESTS</h3>
+              <div class="info-card">
+                <div class="lang-row">
+                  <div><strong>English</strong> <span class="mono">(Native)</span></div>
+                  <div><strong>Hindi</strong> <span class="mono">(Native)</span></div>
+                  <div><strong>French</strong> <span class="mono">(Basic)</span></div>
+                </div>
+                <div class="divider"></div>
+                <div class="tag-row">
+                  <span class="tech-tag">Backend Development</span>
+                  <span class="tech-tag">API Design &amp; Optimization</span>
+                  <span class="tech-tag">Full Stack Development</span>
+                  <span class="tech-tag">Data Engineering</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="closing-marquee" aria-hidden="true">
+        <div class="closing-track">
+          <span class="closing-item">SOLVING REAL-WORLD PROBLEMS //</span>
+          <span class="closing-item">BUILDING SCALABLE BACKENDS //</span>
+          <span class="closing-item">SOLVING REAL-WORLD PROBLEMS //</span>
+          <span class="closing-item">BUILDING SCALABLE BACKENDS //</span>
+          <span class="closing-item">SOLVING REAL-WORLD PROBLEMS //</span>
+          <span class="closing-item">BUILDING SCALABLE BACKENDS //</span>
+        </div>
+      </div>
+
+      <section id="contact" class="contact-section reveal">
+        <div class="container">
+          <div class="section-kicker"><span class="accent">05</span> // LET&apos;S BUILD SOMETHING IMPACTFUL</div>
+          <p class="big-split-email">aakarshpab142<span class="domain">@gmail.com</span></p>
+
+          <div class="contact-grid">
+            <div>
+              <div class="copy-cards">
+                <div class="copy-card">
+                  <div><span class="mono copy-label">EMAIL</span><p class="copy-value">{{ profile.email }}</p></div>
+                  <button type="button" class="copy-btn" data-copy="{{ profile.email }}">[ Copy ]</button>
+                </div>
+                <div class="copy-card">
+                  <div><span class="mono copy-label">PHONE</span><p class="copy-value">{{ profile.phone }}</p></div>
+                  <button type="button" class="copy-btn" data-copy="{{ profile.phone }}">[ Copy ]</button>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <a href="{{ profile.github_url }}" target="_blank" rel="noreferrer" class="btn-ghost">GitHub: {{ profile.name }} ↗</a>
+                <a href="{{ profile.linkedin_url }}" target="_blank" rel="noreferrer" class="btn-ghost">LinkedIn: {{ profile.name }} ↗</a>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              {% csrf_token %}
+              <div class="mono form-header">// POST /contact/ (Django DB);</div>
+              <div class="field-group"><label for="cname">NAME</label><input id="cname" type="text" required placeholder="Your name" /></div>
+              <div class="field-group"><label for="cemail">EMAIL</label><input id="cemail" type="email" required placeholder="you@company.com" /></div>
+              <div class="field-group"><label for="cmsg">MESSAGE</label><textarea id="cmsg" rows="4" required placeholder="Tell me about the role or backend/data project..."></textarea></div>
+              <button type="submit" class="bracket-cta">[ Dispatch Message → ]</button>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>&lt;/aakarshpab&gt; · {{ profile.location }}</div>
+        <div>© 2026 {{ profile.name }} · <a href="#about" class="accent">[ Back to Top ↑ ]</a></div>
+      </div>
+    </footer>
+
+    <div id="project-modal" class="modal-backdrop" role="presentation">
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <span id="modal-code"></span>
+          <button type="button" id="modal-close" class="modal-close">[ESC] CLOSE ×</button>
+        </div>
+        <div class="modal-content">
+          <h3 id="modal-title" class="modal-title"></h3>
+          <p id="modal-subtitle" class="modal-sub"></p>
+          <div id="modal-flow" class="modal-flow"></div>
+          <ul id="modal-bullets" class="editorial-bullets"></ul>
+          <div id="modal-tags" class="tag-row"></div>
+          <div class="modal-footer-actions">
+            <a id="modal-repo-link" href="{{ profile.github_url }}" target="_blank" rel="noreferrer" class="bracket-cta">[ Open GitHub ↗ ]</a>
+            <button type="button" id="modal-close-secondary" class="btn-ghost">[ Return ]</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {{ projects|json_script:"projects-data" }}
+    <script src="{% static 'portfolio/js/main.js' %}"></script>
+  </body>
+</html>
