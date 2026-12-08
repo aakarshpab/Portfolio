@@ -1,10 +1,18 @@
 {% load static %}
 <!doctype html>
-<html lang="en" data-motion="full">
+<html lang="en" data-motion="full" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>&lt;aakarshpab&gt; — Backend, API &amp; Data Science/AI Engineer</title>
+    <title>&lt;/aakarshpab&gt; — Backend, API &amp; Data/AI Engineer</title>
+    <script>
+      (function () {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,7 +31,7 @@
     <header class="site-header">
       <div class="container nav-inner">
         <a href="#about" class="brand-mark" aria-label="Aakarsh Pab home">
-          <span class="char">&lt;</span><span class="char">a</span><span class="char">a</span><span class="char">k</span><span class="char">a</span><span class="char">r</span><span class="char">s</span><span class="char">h</span><span class="char">p</span><span class="char">a</span><span class="char">b</span><span class="char"><span class="char"></span>&gt;</span>
+          <span class="char">&lt;</span><span class="char">/</span><span class="char">a</span><span class="char">a</span><span class="char">k</span><span class="char">a</span><span class="char">r</span><span class="char">s</span><span class="char">h</span><span class="char">p</span><span class="char">a</span><span class="char">b</span><span class="char">&gt;</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Primary Navigation">
@@ -31,14 +39,32 @@
           <a href="#experience" class="nav-link">Experience</a>
           <a href="#projects" class="nav-link">Projects</a>
           <a href="#skills" class="nav-link">Skills</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          <!--<a href="#contact" class="nav-link">Contact</a>-->
+          <a href="#background" class="nav-link">Credentials</a>
         </nav>
 
         <div class="nav-controls">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-slider"
+            role="switch"
+            aria-checked="false"
+            aria-label="Switch between dark and light theme"
+            title="Toggle Dark / Light theme"
+          >
+            <span class="slider-label mono" id="theme-label">DARK</span>
+            <span class="slider-track" aria-hidden="true">
+              <span class="slider-icon">☾</span>
+              <span class="slider-icon">☀</span>
+              <span class="slider-thumb"></span>
+            </span>
+          </button>
+
           <button type="button" id="sound-toggle" class="code-toggle" aria-pressed="false">
             sound(<span class="fn-arg" id="sound-arg">off</span>);
           </button>
-          <button type="button" id="motion-toggle" class="code-toggle is-active" aria-pressed="true">
+          <button type="button" id="motion-toggle" class="code-toggle is-active hide-xs" aria-pressed="true">
             motion(<span class="fn-arg" id="motion-arg">on</span>);
           </button>
           <a href="#contact" class="bracket-cta nav-cta">[ Get in Touch ]</a>
@@ -82,7 +108,7 @@
           <div class="hero-lower-grid">
             <div>
               <p class="hero-statement">
-                Backend &amp; Data Science/AI engineering built with <span class="serif-italic accent">precision, clean architecture, and real-world speed.</span>
+                Backend &amp; Data/AI engineering built with <span class="serif-italic accent">precision, clean architecture, and real-world speed.</span>
               </p>
               <p class="hero-summary">{{ profile.summary }}</p>
               <div class="hero-actions">
@@ -337,7 +363,7 @@
         </div>
       </div>
 
-      <section id="contact" class="contact-section reveal">
+     <!-- <section id="contact" class="contact-section reveal">
         <div class="container">
           <div class="section-kicker"><span class="accent">05</span> // LET&apos;S BUILD SOMETHING IMPACTFUL</div>
           <p class="big-split-email">aakarshpab142<span class="domain">@gmail.com</span></p>
@@ -372,7 +398,7 @@
           </div>
         </div>
       </section>
-    </main>
+    </main>-->
 
     <footer class="site-footer">
       <div class="container footer-inner">

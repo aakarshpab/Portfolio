@@ -1,6 +1,28 @@
 const projectsEl = document.getElementById("projects-data");
 const PROJECTS = projectsEl ? JSON.parse(projectsEl.textContent) : [];
 
+// Light / Dark Theme Slider
+const rootEl = document.documentElement;
+const themeToggle = document.getElementById("theme-toggle");
+const themeLabel = document.getElementById("theme-label");
+
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  rootEl.setAttribute("data-theme", theme);
+  if (themeToggle) themeToggle.setAttribute("aria-checked", String(isLight));
+  if (themeLabel) themeLabel.textContent = isLight ? "LIGHT" : "DARK";
+  localStorage.setItem("portfolio-theme", theme);
+}
+
+applyTheme(rootEl.getAttribute("data-theme") || "dark");
+
+themeToggle?.addEventListener("click", () => {
+  const current = rootEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+  const next = current === "light" ? "dark" : "light";
+  applyTheme(next);
+  tick(next === "light" ? 680 : 460);
+});
+
 // Live IST Clock
 const clockEl = document.getElementById("ist-clock");
 function updateClock() {
@@ -34,7 +56,7 @@ const aura = document.getElementById("cursor-aura");
 window.addEventListener(
   "pointermove",
   (e) => {
-    if (!aura || document.documentElement.getAttribute("data-motion") === "reduced") return;
+    if (!aura || rootEl.getAttribute("data-motion") === "reduced") return;
     aura.style.setProperty("--px", `${e.clientX}px`);
     aura.style.setProperty("--py", `${e.clientY}px`);
   },
@@ -107,8 +129,8 @@ document.getElementById("sound-toggle")?.addEventListener("click", (e) => {
 });
 
 document.getElementById("motion-toggle")?.addEventListener("click", (e) => {
-  const isFull = document.documentElement.getAttribute("data-motion") === "full";
-  document.documentElement.setAttribute("data-motion", isFull ? "reduced" : "full");
+  const isFull = rootEl.getAttribute("data-motion") === "full";
+  rootEl.setAttribute("data-motion", isFull ? "reduced" : "full");
   e.currentTarget.classList.toggle("is-active", !isFull);
   e.currentTarget.setAttribute("aria-pressed", String(!isFull));
   document.getElementById("motion-arg").textContent = isFull ? "off" : "on";
@@ -228,11 +250,30 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && modal?.classList.contains("is-open")) closeModal();
 });
 
+// Cookie helper for Django CSRF
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== "") {
+    for (const cookie of document.cookie.split(";")) {
+      const trimmed = cookie.trim();
+      if (trimmed.startsWith(`${name}=`)) {
+        cookieValue = decodeURIComponent(trimmed.slice(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
 // Contact Form -> Django POST /contact/
 document.getElementById("contact-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const statusEl = document.getElementById("form-status");
-  const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]")?.value || "";
+  const csrfToken =
+    getCookie("csrftoken") ||
+    document.querySelector("[name=csrfmiddlewaretoken]")?.value ||
+    "";
+
   statusEl.textContent = "Dispatching to Django backend...";
 
   try {
@@ -249,15 +290,21 @@ document.getElementById("contact-form")?.addEventListener("submit", async (e) =>
       }),
     });
 
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      statusEl.textContent = `Server returned HTTP ${res.status} (check PowerShell terminal).`;
+      return;
+    }
+
     const data = await res.json();
     if (res.ok) {
       chime();
       statusEl.textContent = data.message;
       e.target.reset();
     } else {
-      statusEl.textContent = data.error || "Unable to submit message.";
+      statusEl.textContent = data.error || `Error (${res.status}).`;
     }
   } catch {
-    statusEl.textContent = "Network error — make sure Django runserver is running.";
+    statusEl.textContent = "Cannot reach http://127.0.0.1:8000 — start python manage.py runserver.";
   }
 });
